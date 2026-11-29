@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taro1025.github.io/hashi-naoshi-site/sitemap.xml

@@ -1,0 +1,14 @@
+:root { --ground: #F2EFEA; --ink: #2E211A; --sub: #6E625A; --walnut: #4E3427; --card: #FBFAF7; }
+@media (prefers-color-scheme: dark) { :root { --ground: #1C1714; --ink: #EDE6DC; --sub: #B3A89C; --walnut: #D9C3AE; --card: #2A231F; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.8 -apple-system, "Hiragino Sans", sans-serif; }
+header, main, footer { max-width: 720px; margin: 0 auto; padding: 16px 20px; }
+nav { font-size: 14px; color: var(--sub); }
+a { color: var(--walnut); }
+h1 { font-family: "Hiragino Mincho ProN", serif; font-size: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+h1 img { border-radius: 13px; }
+h1 small { display: block; width: 100%; font-size: 16px; color: var(--sub); font-family: inherit; }
+h2 { font-family: "Hiragino Mincho ProN", serif; font-size: 20px; margin-top: 32px; }
+h3 { font-size: 16px; margin-bottom: 4px; }
+.lead { font-size: 18px; background: var(--card); padding: 16px 18px; border-radius: 14px; }
+.updated, footer { color: var(--sub); font-size: 13px; }
