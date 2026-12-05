@@ -5,6 +5,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://taro1025.github.io/hashi-naoshi-site/"
 ICON = pathlib.Path.home() / "hashi-naoshi/HashiNaoshi/Resources/Assets.xcassets/AppIcon.appiconset/icon.png"
+STORE = "https://apps.apple.com/app/id6841174531"
 MAIL = "rintaro.sakino@process-craft-ai.com"
 UPDATED = {"ja": "2026年11月30日", "en": "November 30, 2026"}
 
@@ -15,6 +16,7 @@ T = {
   "pages": {
    "index": ("はしなおし - 箸の持ち方をカメラで直す", [
      ("", "<p class=lead>箸を持った手をカメラに映すだけで、交差・握り・下の箸のぶれを見つけて、直す順に指します。</p>"),
+     ("", f"<p><a class=store href=\"{STORE}\">App Store で入手する（無料）</a></p>"),
      ("できること", "<ul><li><b>見立て</b>：3 秒ほど箸を開け閉めするだけで、正しい持ち方と違う所に番号をつけて並べます。</li><li><b>4 段の練習</b>：下の箸を固定する → 上の箸を鉛筆のように動かす → 2 本で開け閉めする → 本物をつまんで移す。カメラが合格を見て、回数を数えます。</li><li><b>崩れの知らせ</b>：練習中に形が崩れたら、その場で音と線の色で知らせます。</li><li><b>初日と今の比較</b>：手元の写真を左右に並べて残せます。</li><li><b>お子さんの練習</b>：親が外カメラで映すと、子ども向けの言葉で進みます。</li></ul>"),
      ("映像は外に出しません", "<p>カメラの映像はこの iPhone の中で読むだけで、送信も保存もしません。残るのは比較用の静止画だけで、設定からいつでも消せます。</p>"),
      ("料金", "<p>見立てと 1 段目の練習は無料です。2 段目からの練習・比較の書き出し・家族の追加は、週 300 円（はじめの 3 日間無料）か、買い切り 1,500 円でご利用いただけます。</p>"),
@@ -47,6 +49,7 @@ T = {
   "pages": {
    "index": ("Hashinaoshi: Chopstick Coach", [
      ("", "<p class=lead>Point your camera at the hand holding your chopsticks. Hashinaoshi spots crossed tips, a fist grip or a wobbling lower stick, and shows you what to fix first.</p>"),
+     ("", f"<p><a class=store href=\"{STORE}\">Download on the App Store (free)</a></p>"),
      ("What it does", "<ul><li><b>Check</b>: open and close your chopsticks for 3 seconds. Each issue gets a number, in the order to fix it.</li><li><b>4 steps</b>: steady the lower stick, move only the upper stick, open and close, then pick up real things. The camera checks each step and counts for you.</li><li><b>Live alerts</b> when your grip slips during practice.</li><li><b>Day one vs. today</b>, side by side.</li><li><b>Kids</b>: film your child with the back camera.</li></ul>"),
      ("Video stays on your iPhone", "<p>Camera video is read only on your iPhone and is never sent or recorded. Only one still per check is kept for comparison, and you can delete them anytime.</p>"),
      ("Pricing", "<p>The check and step 1 are free. Steps 2–4, comparison export and family members are available weekly (3-day free trial) or as a one-time purchase.</p>"),
@@ -86,7 +89,7 @@ def jsonld(lang):
          "inLanguage": lang},
         {"@type": "MobileApplication", "name": t["name"], "alternateName": t["alt"][0], "operatingSystem": "iOS",
          "applicationCategory": "EducationalApplication", "description": t["desc"], "url": url(lang, "index"),
-         "image": BASE + "icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+         "image": BASE + "icon-512.png", "downloadUrl": STORE, "installUrl": STORE, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
          "publisher": {"@type": "Organization", "name": "Process Craft AI"}}]}
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
 
